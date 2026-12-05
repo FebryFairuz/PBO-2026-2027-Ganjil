@@ -1,0 +1,13 @@
+# Hasil kompilasi Java
+# - class/ : output ./run.sh
+# - bin/   : output tombol Run VS Code
+class/
+bin/
+*.class
+
+# File sistem macOS
+.DS_Store
+
+# Pengaturan VS Code pribadi (settings.json project tetap di-commit)
+.vscode/*
+!.vscode/settings.json

@@ -112,6 +112,7 @@ Solusinya, setiap folder diberi `package` sendiri:
 |---|---|---|
 | `sample_1/` | `sample_1` | `sample_1.Main` |
 | `sample_principal_oop/` | `sample_principal_oop` | `sample_principal_oop.Main` |
+| `sample_3/` | `sample_3` | `sample_3.Main` (GUI Swing) |
 | `sample_principal_oop/encapsulation/` | `sample_principal_oop.encapsulation` | — (berisi `Kendaraan`, `Mobil`) |
 | `sample_principal_oop/inheritance/` | `sample_principal_oop.inheritance` | — (berisi `Pegawai`, `Manajer`, `Programmer`) |
 | `sample_principal_oop/abstraction/` | `sample_principal_oop.abstraction` | — (berisi `BangunDatar`, `Persegi`, `Lingkaran`) |
@@ -139,6 +140,22 @@ Nama folder memakai `_`, bukan `-`, karena tanda `-` tidak boleh dipakai di nama
 | Inheritance | `Pegawai` → `Manajer`, `Programmer` | `extends`, `super(...)`, method warisan, method tambahan, override yang memanggil `super.tampilkanInfo()` |
 | Abstraction | `BangunDatar` (abstract) → `Persegi`, `Lingkaran` | Class & method `abstract`: induk menentukan *apa* (`hitungLuas()`), subclass menentukan *bagaimana* |
 | Polymorphism | `Hewan` → `Kucing`, `Anjing`, `Burung`; `Kalkulator` | **Overriding** (runtime): `Hewan[]` berisi objek berbeda, `suara()` hasilnya berbeda. **Overloading** (compile-time): `tambah(...)` dengan parameter berbeda |
+
+## Sample 3: Toko Online (GUI Java Swing)
+
+Aplikasi toko online sederhana. Pilih produk di tabel kiri, tentukan jumlah, klik **Tambah ke Keranjang**, lalu **Checkout** untuk melihat struk. Stok produk otomatis berkurang setelah checkout.
+
+```bash
+./run.sh sample_3
+```
+
+| Class | Pilar OOP |
+|---|---|
+| `Produk` (abstract) | **Abstraction**: method `getKategori()` dan `hitungBiayaTambahan()` tanpa isi. **Encapsulation**: atribut `private`, stok hanya bisa dikurangi lewat `kurangiStok()` yang divalidasi |
+| `ProdukFisik`, `ProdukDigital` | **Inheritance**: `extends Produk`. **Polymorphism**: biaya tambahan berbeda (ongkir Rp10.000/kg vs biaya layanan Rp2.000/item) |
+| `ItemKeranjang` | **Polymorphism**: memanggil `produk.hitungBiayaTambahan()` tanpa perlu tahu jenis produknya |
+| `Keranjang` | **Encapsulation**: list item `private`, `getItems()` read-only, validasi stok saat `tambah()` |
+| `Main` | Tampilan Swing (`JFrame`, `JTable`, `JSpinner`, `JButton`, `JOptionPane`) |
 
 ## Memisahkan file `.class` ke folder `class/`
 
